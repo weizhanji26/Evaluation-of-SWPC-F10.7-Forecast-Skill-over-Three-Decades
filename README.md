@@ -10,6 +10,16 @@ The scripts assess F10.7 forecast skill across:
 - **Three activity levels** — low (<70 sfu), medium (70–120 sfu), high (>120 sfu)
 - **Three lead times** — 1, 2, and 3 days ahead
 
+## Workflow
+
+1. Run solarflux_extract_all_years.py to extract the observed values and 3-day forecasts for all years, and save them to solarflux_XXXX_XXXX.csv.
+At the same time, generate a missing_dates.txt file that records which dates are completely missing.
+
+
+2. Run fill_missing_dates.py to fill in the missing data in solarflux_XXXX_XXXX.csv and output the solarflux_XXXX_XXXX_filled.csv file. At the same time, generate a missing_dates_filled.txt file that records which data are missing.
+
+3. Run process_solarflux_csv.py to split the solarflux_XXXX_XXXX_filled.csv file and output four files, corresponding to the daily observed values and the 1-day-, 2-day-, and 3-day-ahead forecast values.
+
 ## Metrics
 
 - Point-forecast accuracy: MAPE, MAE, RMSE
@@ -33,4 +43,3 @@ If you use this code, please cite: [paper DOI]
 ## License
 
 MIT
-
